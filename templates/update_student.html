@@ -1,0 +1,101 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Update Student Details</h2>
+
+    <div class="card shadow p-4">
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">First Name</label>
+                <input type="text"
+                       name="first_name"
+                       class="form-control"
+                       value="{{ student[1] }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Last Name</label>
+                <input type="text"
+                       name="last_name"
+                       class="form-control"
+                       value="{{ student[2] }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Age</label>
+                <input type="number"
+                       name="age"
+                       class="form-control"
+                       value="{{ student[3] }}"
+                       min="1"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Gender</label>
+
+                <select name="gender" class="form-select" required>
+                    <option value="Male" {% if student[4] == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if student[4] == 'Female' %}selected{% endif %}>Female</option>
+                    <option value="Other" {% if student[4] == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Class</label>
+                <input type="text"
+                       name="student_class"
+                       class="form-control"
+                       value="{{ student[5] }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Year</label>
+
+                <select name="year" class="form-select" required>
+                    {% for y in ['1st Year', '2nd Year', '3rd Year', '4th Year'] %}
+                    <option value="{{ y }}"
+                        {% if student[6] == y %}selected{% endif %}>
+                        {{ y }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="tel"
+                       name="phone"
+                       class="form-control"
+                       value="{{ student[7] }}"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Update Student
+            </button>
+
+            <a href="{{ url_for('show_all') }}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

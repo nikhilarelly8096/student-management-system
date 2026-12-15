@@ -1,0 +1,135 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Student Management{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- Welcome Section -->
+    <div class="bg-primary text-white p-5 rounded-4 shadow mb-5">
+
+        <h1 class="display-5 fw-bold">
+            Welcome to Student Management System
+        </h1>
+
+        <p class="lead mt-3">
+            Manage student information easily and efficiently.
+        </p>
+
+        <a href="{{ url_for('add_student') }}"
+           class="btn btn-light btn-lg mt-3">
+
+            + Add New Student
+
+        </a>
+
+    </div>
+
+
+    <!-- Dashboard -->
+    <h2 class="mb-4 text-center">
+        Dashboard
+    </h2>
+
+    <div class="row g-4">
+
+
+        <!-- Add Student -->
+        <div class="col-md-4">
+
+            <div class="card shadow h-100 text-center">
+
+                <div class="card-body p-4">
+
+                    <div class="display-4">👨‍🎓</div>
+
+                    <h4 class="card-title mt-3">
+                        Add Student
+                    </h4>
+
+                    <p class="card-text text-muted">
+                        Register new students with their personal details.
+                    </p>
+
+                    <a href="{{ url_for('add_student') }}"
+                       class="btn btn-primary">
+
+                        Add Student
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Show All Students -->
+        <div class="col-md-4">
+
+            <div class="card shadow h-100 text-center">
+
+                <div class="card-body p-4">
+
+                    <div class="display-4">📋</div>
+
+                    <h4 class="card-title mt-3">
+                        All Students
+                    </h4>
+
+                    <p class="card-text text-muted">
+                        View all registered student records.
+                    </p>
+
+                    <a href="{{ url_for('show_all') }}"
+                       class="btn btn-success">
+
+                        Show All Students
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Search Student -->
+        <div class="col-md-4">
+
+            <div class="card shadow h-100 text-center">
+
+                <div class="card-body p-4">
+
+                    <div class="display-4">🔍</div>
+
+                    <h4 class="card-title mt-3">
+                        Search Student
+                    </h4>
+
+                    <p class="card-text text-muted">
+                        Find student records using student ID.
+                    </p>
+
+                    <a href="{{ url_for('search_student') }}"
+                       class="btn btn-warning">
+
+                        Search Student
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
